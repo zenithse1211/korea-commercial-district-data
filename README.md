@@ -80,7 +80,7 @@ A captured sample response for Gangnam Station (500 m) is in [`docs/area-summary
 ### Free sample vs. full dataset
 
 - **Free sample (this repo):** Gangnam-gu only — 22 of the 427 administrative dongs, same 75 columns as the full dataset. Use it to evaluate the schema, test your pipeline, or build examples.
-- **Full dataset (paid):** all **427 administrative dongs across all 25 districts of Seoul**, 552,422 stores — CSV and Parquet, same schema. One-time purchase; pricing and delivery on request: **zenithse1211@gmail.com**. The full files are not distributed in this repository.
+- **Full dataset (paid — $29 one-time):** all **427 administrative dongs across all 25 districts of Seoul**, 552,422 stores — CSV and Parquet, same schema. Instant download via Polar: https://buy.polar.sh/polar_cl_dM96fr1q47tc2mpbCijip29nuEHjT9CI08WeC41U4aZ (questions: **zenithse1211@gmail.com**). The full files are not distributed in this repository.
 
 ### Quick load
 
@@ -124,7 +124,7 @@ Required attribution when presenting figures:
 서울 25개 자치구 **427개 행정동**의 상권 통계 데이터입니다. 행정동 1개를 1행(총 75개 열)으로 정리했습니다: 업종별 점포 수(대분류 10종·상위 중분류 3종), 주민등록 인구·연령 구조(4구간), 소속 자치구의 최근 12개월 아파트·상업업무용 실거래 지표. 개별 점포명·연락처·주소·좌표 등 개인 식별 정보는 포함하지 않은 집계 통계입니다.
 
 - **무료 샘플(이 저장소):** 강남구 22개 행정동 — `samples/`의 CSV·Parquet (전체와 같은 75개 열)
-- **전체 데이터(유료):** 서울 25개 구 427개 행정동(점포 552,422개, 기준일 2026-09-30) — CSV·Parquet. 가격·구입 문의: **zenithse1211@gmail.com**
+- **전체 데이터(유료 — $29 일회성):** 서울 25개 구 427개 행정동(점포 552,422개, 기준일 2026-09-30) — CSV·Parquet. Polar에서 바로 구매 및 다운로드: https://buy.polar.sh/polar_cl_dM96fr1q47tc2mpbCijip29nuEHjT9CI08WeC41U4aZ (문의: **zenithse1211@gmail.com**)
 - **라이브 API:** `https://krdata-api.krdata.workers.dev/v1/area-summary?lat={위도}&lng={경도}&radius={반경}` (현재 무료·키 불필요, 반경 100~2000 m)
 - **웹사이트:** https://krdata-commercial-area.pages.dev · **에이전트용 안내:** https://krdata-commercial-area.pages.dev/llms.txt
 - **스키마·열 설명:** [`docs/README_DATA_SCHEMA.md`](docs/README_DATA_SCHEMA.md), [`docs/column_dictionary.csv`](docs/column_dictionary.csv)
