@@ -1,0 +1,138 @@
+# Korea Commercial District Data (서울 상권 행정동 데이터)
+
+Seoul commercial-area statistics for AI agents and analysts: store counts by industry, administrative-dong population and age structure, and 12-month real-estate trade metrics — packaged as a live JSON API, a downloadable dataset (free Gangnam-gu sample here, full 427-dong edition), and an agent skill.
+
+- **Live API:** `https://krdata-api.krdata.workers.dev` — `GET /v1/area-summary?lat={lat}&lng={lng}&radius={radius}`
+- **Website:** `https://krdata-commercial-area.pages.dev`
+- **Machine-readable overview:** `https://krdata-commercial-area.pages.dev/llms.txt`
+- **Contact:** zenithse1211@gmail.com
+
+---
+
+## Quick facts (release 2026-09)
+
+| Item | Value | Reference date / source |
+|---|---|---|
+| Coverage | Seoul, all 25 autonomous districts (gu), 427 administrative dongs | sigungu codes 11110–11740 |
+| Stores | 552,422 establishments; 10 major categories + top mid-level industries | 2026-09-30, SEMAS |
+| Population | 9,267,084 residents; sex, 4 age groups (0–19, 20–39, 40–59, 60+) | 2026-11, MOIS |
+| Real estate | Apartment & commercial/office trades, district (sigungu) level | completed 12 months, 2025-12 to 2026-11, MOLIT |
+| Grain | 1 row = 1 administrative dong (`adong_code`, 8 digits) | 75 columns |
+| Privacy | Aggregates only — no store names, phones, e-mails, addresses, coordinates, or personal data | — |
+
+Store counts are a quarterly point-in-time snapshot, not foot traffic and not a live count. Real-estate figures belong to the dong's district (sigungu), not to the dong itself. Prices are in **KRW 10,000 (만원)**. Statistics only — not investment, legal, tax, or business advice, and not sponsored or endorsed by the data providers.
+
+---
+
+## Live API
+
+```bash
+curl -s "https://krdata-api.krdata.workers.dev/v1/area-summary?lat=37.4979&lng=127.0276&radius=500"
+```
+
+| Parameter | Required | Notes |
+|---|---|---|
+| `lat`, `lng` | yes | WGS84 decimal degrees |
+| `radius` | no | metres, default 500, allowed 100–2000 (alias `radius_m`) |
+
+Endpoints: `GET /v1/area-summary` (summary), `GET /health` (liveness), `GET /` (self-describing index). No API key is required today. A planned pay-per-call mode (x402, USDC on Base) is not enabled; when it is, an unpaid request returns HTTP 402 with payment instructions.
+
+What one response contains (`200 OK`):
+
+- `query` — `{lat, lng, radius_m}`
+- `area` — district and administrative-dong codes/names (KR + EN), `adong_basis`, `real_estate_unit`
+- `stores.total_count` — stores within the radius (Haversine)
+- `stores.by_category` — the 10 major categories `{code, name_en, name_kr, count, ratio}` (fixed vocabulary, zero counts included)
+- `stores.top_subcategories` — up to 5 mid-level categories
+- `demographics` — `reference_month`, `total_population`, `age_groups`
+- `real_estate_12m` — district-level apartment and commercial trade count and median price (만원)
+- `metadata` — `api_version`, `data_reference_dates`, `sources[]`, `notes[]`
+
+Errors return `{"error": {"code", "message", "details"?}}`: `400 MISSING_PARAMETER` / `INVALID_PARAMETER`, `404 OUT_OF_COVERAGE` (point is not within 500 m of a covered store, e.g. outside Seoul), `404 NOT_FOUND`, `405 METHOD_NOT_ALLOWED`, `500 INTERNAL_ERROR`.
+
+Verified reference points (500 m):
+
+| Place | lat | lng | Stores | Dong | Top category |
+|---|---|---:|---:|---|---|
+| Gangnam Station (강남역) | 37.4979 | 127.0276 | 6,639 | 역삼1동 | Science & Technology 2,386 (35.94%) |
+| Hongdae Entrance (홍대입구) | 37.5572 | 126.9245 | 5,399 | 서교동 | Food & Beverage 1,330 (24.63%) |
+| Myeongdong (명동) | 37.5636 | 126.9826 | 4,711 | 명동 | Retail 1,900 (40.33%) |
+| Seongsu (성수) | 37.5445 | 127.0557 | 3,186 | 성수2가3동 | Science & Technology 1,211 (38.01%) |
+| Yeouido (여의도) | 37.5219 | 126.9245 | 2,920 | 여의동 | Science & Technology 1,304 (44.66%) |
+
+A captured sample response for Gangnam Station (500 m) is in [`docs/area-summary-gangnam-station-500m.json`](docs/area-summary-gangnam-station-500m.json).
+
+---
+
+## What is in this repository
+
+| Path | What it is |
+|---|---|
+| `samples/sample_gangnam_commercial_districts_202609.csv` | **Free sample dataset**: Gangnam-gu (11680), 22 administrative dongs, 75 columns, UTF-8 with BOM |
+| `samples/sample_gangnam_commercial_districts_202609.parquet` | Same sample, Apache Parquet (Snappy) |
+| `docs/README_DATA_SCHEMA.md` | Dataset and schema guide (KR + EN): columns, reference dates, method notes |
+| `docs/column_dictionary.csv` | Machine-readable dictionary of all 75 columns (`column_name, unit, description_kr, description_en, source`) |
+| `docs/dataset_manifest.json` | Reference dates, sources, row counts and SHA-256 of the release files |
+| `docs/area-summary-gangnam-station-500m.json` | Sample API response (Gangnam Station, 500 m) |
+| `skill/SKILL.md` | Agent skill (ClawHub format) describing when and how to call the API |
+| `LICENSE` | KOGL Type 1 for data; MIT for code and skill/documentation |
+
+### Free sample vs. full dataset
+
+- **Free sample (this repo):** Gangnam-gu only — 22 of the 427 administrative dongs, same 75 columns as the full dataset. Use it to evaluate the schema, test your pipeline, or build examples.
+- **Full dataset (paid):** all **427 administrative dongs across all 25 districts of Seoul**, 552,422 stores — CSV and Parquet, same schema. One-time purchase; pricing and delivery on request: **zenithse1211@gmail.com**. The full files are not distributed in this repository.
+
+### Quick load
+
+```python
+import pandas as pd
+df = pd.read_csv("samples/sample_gangnam_commercial_districts_202609.csv", encoding="utf-8-sig")
+df = pd.read_parquet("samples/sample_gangnam_commercial_districts_202609.parquet")
+print(df[["adong_code", "adong_kr", "total_stores", "population_total"]].head())
+```
+
+Always join on `adong_code` (or `sigungu_code`), not on names: display spellings differ between sources for 181 dongs, and English names can repeat across districts. English names are working translations (Revised Romanization), not official names.
+
+---
+
+## Data sources (Public Data Portal, data.go.kr)
+
+| # | Dataset | Provider | Reference | Link |
+|---|---|---|---|---|
+| 1 | Commercial Area (Store) Information — 상가(상권)정보 20260930 (file data 15083033) | SEMAS / 소상공인시장진흥공단 | 2026-09-30 | https://www.data.go.kr/data/15083033/fileData.do |
+| 2 | Resident Registration Population by Administrative Dong, sex/age — 행정동별 성/연령별 주민등록 인구 (OpenAPI 15108072) | MOIS / 행정안전부 | 2026-11 | https://www.data.go.kr/data/15108072/openapi.do |
+| 3 | Apartment Housing Transaction Price (detailed) — 아파트 매매 실거래가 상세 자료 (OpenAPI 15126468) | MOLIT / 국토교통부 | 2025-12 – 2026-11 | https://www.data.go.kr/data/15126468/openapi.do |
+| 4 | Commercial and Office Building Transaction Price — 상업업무용 부동산 매매 실거래 자료 (OpenAPI 15126463) | MOLIT / 국토교통부 | 2025-12 – 2026-11 | https://www.data.go.kr/data/15126463/openapi.do |
+| 5 | Administrative Standard Code — 법정동코드 (OpenAPI 15077871) | MOIS / 행정안전부 | current | https://www.data.go.kr/data/15077871/openapi.do |
+
+Real-estate metrics use the completed 12-month window (contract months 2025-12 to 2026-11); cancelled transactions and non-positive prices are excluded, and the partial month 2026-12 is not included. The legal-dong-code dataset was used for region-code validation and mapping.
+
+### License — KOGL Type 1 (공공누리 제1유형, 출처표시)
+
+All source data are published on the Public Data Portal under **Korea Open Government License (KOGL) Type 1 — Attribution (이용허락범위 제한 없음 / 출처표시)**: commercial use, modification and redistribution are permitted with attribution. This repository's data files are derivative statistics distributed under the same terms; code and skill/documentation are under the MIT License (see [`LICENSE`](LICENSE)).
+
+Required attribution when presenting figures:
+
+> Source: Commercial Area (Store) Information — SEMAS (2026-09-30); Resident Registration Population — MOIS (2026-11); Apartment & Commercial/Office Transaction Price — MOLIT (2025-12~2026-11), via the Public Data Portal (data.go.kr). Derived statistics; not endorsed by the data providers. Not investment, legal, or business advice.
+>
+> 출처: 소상공인시장진흥공단 상가(상권)정보(2026-09-30) · 행정안전부 주민등록 인구(2026-11) · 국토교통부 실거래가(2025-12~2026-11), 공공데이터포털 가공.
+
+---
+
+## 한국어 요약
+
+서울 25개 자치구 **427개 행정동**의 상권 통계 데이터입니다. 행정동 1개를 1행(총 75개 열)으로 정리했습니다: 업종별 점포 수(대분류 10종·상위 중분류 3종), 주민등록 인구·연령 구조(4구간), 소속 자치구의 최근 12개월 아파트·상업업무용 실거래 지표. 개별 점포명·연락처·주소·좌표 등 개인 식별 정보는 포함하지 않은 집계 통계입니다.
+
+- **무료 샘플(이 저장소):** 강남구 22개 행정동 — `samples/`의 CSV·Parquet (전체와 같은 75개 열)
+- **전체 데이터(유료):** 서울 25개 구 427개 행정동(점포 552,422개, 기준일 2026-09-30) — CSV·Parquet. 가격·구입 문의: **zenithse1211@gmail.com**
+- **라이브 API:** `https://krdata-api.krdata.workers.dev/v1/area-summary?lat={위도}&lng={경도}&radius={반경}` (현재 무료·키 불필요, 반경 100~2000 m)
+- **웹사이트:** https://krdata-commercial-area.pages.dev · **에이전트용 안내:** https://krdata-commercial-area.pages.dev/llms.txt
+- **스키마·열 설명:** [`docs/README_DATA_SCHEMA.md`](docs/README_DATA_SCHEMA.md), [`docs/column_dictionary.csv`](docs/column_dictionary.csv)
+- **출처:** 공공데이터포털 5종(소상공인시장진흥공단 상가(상권)정보, 행정안전부 주민등록 인구·법정동코드, 국토교통부 아파트·상업업무용 실거래가) — 공공누리 제1유형(출처표시). 데이터는 KOGL Type 1, 코드·스킬 문서는 MIT.
+- **문의:** zenithse1211@gmail.com
+
+---
+
+## Contact
+
+Questions, custom requests, or full-dataset purchase: **zenithse1211@gmail.com**

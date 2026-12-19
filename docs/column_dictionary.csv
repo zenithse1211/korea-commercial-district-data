@@ -1,0 +1,76 @@
+﻿column_name,unit,description_kr,description_en,source
+sigungu_code,code,시군구 5자리 코드 (예: 11110),"5-digit district (sigungu) code, e.g. 11110",SEMAS 상가(상권)정보 시군구코드
+sigungu_kr,text,시군구 한글명,District name in Korean,SEMAS 상가(상권)정보 시군구명
+sigungu_en,text,"시군구 영문명 (로마자, 공식 영문명 아님)","District name in English (Revised Romanization; working translation, not an official name)",제작 표기
+adong_code,code,행정동 8자리 코드 (예: 11110515),"8-digit administrative dong code, e.g. 11110515",SEMAS 상가(상권)정보 행정동코드
+adong_kr,text,"행정동 한글명 (상가정보 표기, '제' 생략형)","Administrative dong name in Korean (store-data spelling, '제' omitted)",SEMAS 상가(상권)정보 행정동명
+adong_en,text,"행정동 영문명 (로마자, 공식 영문명 아님; 구가 다르면 같은 이름이 있을 수 있음)",Administrative dong name in English (Revised Romanization; not official; names may repeat across districts — join by code),제작 표기
+total_stores,stores,해당 행정동 총 점포 수 (상가(상권)정보 2026-09-30 기준),Total number of stores in the administrative dong (reference date 2026-09-30),SEMAS 상가(상권)정보
+stores_G2_count,stores,상권업종 대분류 '소매'(G2) 점포 수,Store count in major category G2 (Retail),SEMAS 상가(상권)정보
+stores_G2_ratio,ratio (0-1),"상권업종 대분류 '소매'(G2) 비율 (점포 수 ÷ total_stores, 소수 4자리)",Share of major category G2 (Retail) in total_stores (4 decimals),파생 (대분류 점포 수 ÷ 총점포수)
+stores_I1_count,stores,상권업종 대분류 '숙박'(I1) 점포 수,Store count in major category I1 (Accommodation),SEMAS 상가(상권)정보
+stores_I1_ratio,ratio (0-1),"상권업종 대분류 '숙박'(I1) 비율 (점포 수 ÷ total_stores, 소수 4자리)",Share of major category I1 (Accommodation) in total_stores (4 decimals),파생 (대분류 점포 수 ÷ 총점포수)
+stores_I2_count,stores,상권업종 대분류 '음식'(I2) 점포 수,Store count in major category I2 (Food & Beverage),SEMAS 상가(상권)정보
+stores_I2_ratio,ratio (0-1),"상권업종 대분류 '음식'(I2) 비율 (점포 수 ÷ total_stores, 소수 4자리)",Share of major category I2 (Food & Beverage) in total_stores (4 decimals),파생 (대분류 점포 수 ÷ 총점포수)
+stores_L1_count,stores,상권업종 대분류 '부동산'(L1) 점포 수,Store count in major category L1 (Real Estate),SEMAS 상가(상권)정보
+stores_L1_ratio,ratio (0-1),"상권업종 대분류 '부동산'(L1) 비율 (점포 수 ÷ total_stores, 소수 4자리)",Share of major category L1 (Real Estate) in total_stores (4 decimals),파생 (대분류 점포 수 ÷ 총점포수)
+stores_M1_count,stores,상권업종 대분류 '과학·기술'(M1) 점포 수,Store count in major category M1 (Science & Technology),SEMAS 상가(상권)정보
+stores_M1_ratio,ratio (0-1),"상권업종 대분류 '과학·기술'(M1) 비율 (점포 수 ÷ total_stores, 소수 4자리)",Share of major category M1 (Science & Technology) in total_stores (4 decimals),파생 (대분류 점포 수 ÷ 총점포수)
+stores_N1_count,stores,상권업종 대분류 '시설관리·임대'(N1) 점포 수,Store count in major category N1 (Facility Management & Rental),SEMAS 상가(상권)정보
+stores_N1_ratio,ratio (0-1),"상권업종 대분류 '시설관리·임대'(N1) 비율 (점포 수 ÷ total_stores, 소수 4자리)",Share of major category N1 (Facility Management & Rental) in total_stores (4 decimals),파생 (대분류 점포 수 ÷ 총점포수)
+stores_P1_count,stores,상권업종 대분류 '교육'(P1) 점포 수,Store count in major category P1 (Education),SEMAS 상가(상권)정보
+stores_P1_ratio,ratio (0-1),"상권업종 대분류 '교육'(P1) 비율 (점포 수 ÷ total_stores, 소수 4자리)",Share of major category P1 (Education) in total_stores (4 decimals),파생 (대분류 점포 수 ÷ 총점포수)
+stores_Q1_count,stores,상권업종 대분류 '보건의료'(Q1) 점포 수,Store count in major category Q1 (Health & Medical),SEMAS 상가(상권)정보
+stores_Q1_ratio,ratio (0-1),"상권업종 대분류 '보건의료'(Q1) 비율 (점포 수 ÷ total_stores, 소수 4자리)",Share of major category Q1 (Health & Medical) in total_stores (4 decimals),파생 (대분류 점포 수 ÷ 총점포수)
+stores_R1_count,stores,상권업종 대분류 '예술·스포츠'(R1) 점포 수,Store count in major category R1 (Arts & Sports),SEMAS 상가(상권)정보
+stores_R1_ratio,ratio (0-1),"상권업종 대분류 '예술·스포츠'(R1) 비율 (점포 수 ÷ total_stores, 소수 4자리)",Share of major category R1 (Arts & Sports) in total_stores (4 decimals),파생 (대분류 점포 수 ÷ 총점포수)
+stores_S2_count,stores,상권업종 대분류 '수리·개인'(S2) 점포 수,Store count in major category S2 (Repair & Personal Services),SEMAS 상가(상권)정보
+stores_S2_ratio,ratio (0-1),"상권업종 대분류 '수리·개인'(S2) 비율 (점포 수 ÷ total_stores, 소수 4자리)",Share of major category S2 (Repair & Personal Services) in total_stores (4 decimals),파생 (대분류 점포 수 ÷ 총점포수)
+top_industry_1_code,code,상위 업종 1순위 중분류 코드,Top 1 mid-level industry code,SEMAS 상가(상권)정보 상권업종중분류분류
+top_industry_1_kr,text,상위 업종 1순위 중분류 한글명,Top 1 mid-level industry name (Korean),SEMAS 상권업종중분류명
+top_industry_1_en,text,상위 업종 1순위 중분류 영문명 (제작 번역),Top 1 mid-level industry name (English; working translation),제작 표기
+top_industry_1_major_code,code,상위 업종 1순위가 속한 대분류 코드,Major category code of the top 1 industry,SEMAS 상가(상권)정보 상권업종분류
+top_industry_1_count,stores,상위 업종 1순위 중분류 점포 수,Store count of the top 1 mid-level industry,SEMAS 상가(상권)정보
+top_industry_1_ratio,ratio (0-1),"상위 업종 1순위 중분류 비율 (점포 수 ÷ total_stores, 소수 4자리)",Share of the top 1 mid-level industry in total_stores (4 decimals),파생
+top_industry_2_code,code,상위 업종 2순위 중분류 코드,Top 2 mid-level industry code,SEMAS 상가(상권)정보 상권업종중분류분류
+top_industry_2_kr,text,상위 업종 2순위 중분류 한글명,Top 2 mid-level industry name (Korean),SEMAS 상권업종중분류명
+top_industry_2_en,text,상위 업종 2순위 중분류 영문명 (제작 번역),Top 2 mid-level industry name (English; working translation),제작 표기
+top_industry_2_major_code,code,상위 업종 2순위가 속한 대분류 코드,Major category code of the top 2 industry,SEMAS 상가(상권)정보 상권업종분류
+top_industry_2_count,stores,상위 업종 2순위 중분류 점포 수,Store count of the top 2 mid-level industry,SEMAS 상가(상권)정보
+top_industry_2_ratio,ratio (0-1),"상위 업종 2순위 중분류 비율 (점포 수 ÷ total_stores, 소수 4자리)",Share of the top 2 mid-level industry in total_stores (4 decimals),파생
+top_industry_3_code,code,상위 업종 3순위 중분류 코드,Top 3 mid-level industry code,SEMAS 상가(상권)정보 상권업종중분류분류
+top_industry_3_kr,text,상위 업종 3순위 중분류 한글명,Top 3 mid-level industry name (Korean),SEMAS 상권업종중분류명
+top_industry_3_en,text,상위 업종 3순위 중분류 영문명 (제작 번역),Top 3 mid-level industry name (English; working translation),제작 표기
+top_industry_3_major_code,code,상위 업종 3순위가 속한 대분류 코드,Major category code of the top 3 industry,SEMAS 상가(상권)정보 상권업종분류
+top_industry_3_count,stores,상위 업종 3순위 중분류 점포 수,Store count of the top 3 mid-level industry,SEMAS 상가(상권)정보
+top_industry_3_ratio,ratio (0-1),"상위 업종 3순위 중분류 비율 (점포 수 ÷ total_stores, 소수 4자리)",Share of the top 3 mid-level industry in total_stores (4 decimals),파생
+population_total,persons,주민등록 총인구 (2026-11),Total resident registration population (2026-11),MOIS 주민등록 인구
+population_male,persons,주민등록 남성 인구 (2026-11),Male resident registration population (2026-11),MOIS 주민등록 인구
+population_female,persons,주민등록 여성 인구 (2026-11),Female resident registration population (2026-11),MOIS 주민등록 인구
+stores_per_1000_population,"stores per 1,000 persons","인구 1,000명당 점포 수 (total_stores ÷ population_total × 1,000, 소수 1자리)","Stores per 1,000 residents (total_stores ÷ population_total × 1,000, 1 decimal)",파생 지표 (점포수·인구에서 계산)
+age_0_19_count,persons,연령대 0~19세 인구 수 (2026-11),Population aged 0-19 (2026-11),MOIS 주민등록 인구
+age_0_19_ratio,ratio (0-1),"연령대 0~19세 비율 (인구 ÷ population_total, 소수 4자리)",Share of population aged 0-19 in population_total (4 decimals),파생
+age_20_39_count,persons,연령대 20~39세 인구 수 (2026-11),Population aged 20-39 (2026-11),MOIS 주민등록 인구
+age_20_39_ratio,ratio (0-1),"연령대 20~39세 비율 (인구 ÷ population_total, 소수 4자리)",Share of population aged 20-39 in population_total (4 decimals),파생
+age_40_59_count,persons,연령대 40~59세 인구 수 (2026-11),Population aged 40-59 (2026-11),MOIS 주민등록 인구
+age_40_59_ratio,ratio (0-1),"연령대 40~59세 비율 (인구 ÷ population_total, 소수 4자리)",Share of population aged 40-59 in population_total (4 decimals),파생
+age_60_plus_count,persons,연령대 60세 이상 인구 수 (2026-11),Population aged 60+ (2026-11),MOIS 주민등록 인구
+age_60_plus_ratio,ratio (0-1),"연령대 60세 이상 비율 (인구 ÷ population_total, 소수 4자리)",Share of population aged 60+ in population_total (4 decimals),파생
+apartment_trade_count_12m,transactions,소속 시군구 아파트 매매 실거래 건수 (2025-12~2026-11 완결 12개월; 해제·0원 이하 제외),Apartment sale transactions in the dong's district (completed 12 months 2025-12~2026-11; cancelled and non-positive prices excluded),MOLIT 아파트 매매 실거래가(15126468)
+apartment_median_price_manwon,"KRW 10,000 (만원)",소속 시군구 아파트 매매 실거래 중위가격 (만원),"Median apartment sale price in the dong's district (KRW 10,000)",MOLIT 아파트 매매 실거래가(15126468)
+apartment_p25_price_manwon,"KRW 10,000 (만원)",소속 시군구 아파트 매매 실거래 25백분위 가격 (만원),"25th percentile apartment sale price in the dong's district (KRW 10,000)",MOLIT 아파트 매매 실거래가(15126468)
+apartment_p75_price_manwon,"KRW 10,000 (만원)",소속 시군구 아파트 매매 실거래 75백분위 가격 (만원),"75th percentile apartment sale price in the dong's district (KRW 10,000)",MOLIT 아파트 매매 실거래가(15126468)
+commercial_trade_count_12m,transactions,소속 시군구 상업업무용 매매 실거래 건수 (2025-12~2026-11 완결 12개월; 해제·0원 이하 제외),Commercial/office building sale transactions in the dong's district (completed 12 months 2025-12~2026-11; cancelled and non-positive prices excluded),MOLIT 상업업무용 매매 실거래가(15126463)
+commercial_median_price_manwon,"KRW 10,000 (만원)",소속 시군구 상업업무용 매매 실거래 중위가격 (만원),"Median commercial/office sale price in the dong's district (KRW 10,000)",MOLIT 상업업무용 매매 실거래가(15126463)
+commercial_p25_price_manwon,"KRW 10,000 (만원)",소속 시군구 상업업무용 매매 실거래 25백분위 가격 (만원),"25th percentile commercial/office sale price in the dong's district (KRW 10,000)",MOLIT 상업업무용 매매 실거래가(15126463)
+commercial_p75_price_manwon,"KRW 10,000 (만원)",소속 시군구 상업업무용 매매 실거래 75백분위 가격 (만원),"75th percentile commercial/office sale price in the dong's district (KRW 10,000)",MOLIT 상업업무용 매매 실거래가(15126463)
+real_estate_unit,text,실거래 지표 집계 단위 (항상 sigungu),Unit of the real-estate metrics (always sigungu),메타
+stores_reference_date,date,상가(상권)정보 기준일 (2026-09-30),Store data reference date (2026-09-30),메타
+demographics_reference_month,YYYY-MM,주민등록 인구 기준월 (2026-11),Population reference month (2026-11),메타
+real_estate_period_start,YYYY-MM,실거래가 기간 시작 (2025-12),Real-estate period start (2025-12),메타
+real_estate_period_end,YYYY-MM,실거래가 기간 끝 (2026-11),Real-estate period end (2026-11),메타
+source_stores,text,상가(상권)정보 출처,Source of store data,메타
+source_demographics,text,주민등록 인구 출처,Source of population data,메타
+source_real_estate,text,실거래가 출처,Source of real-estate data,메타
+license,text,"이용 허락 범위 (공공데이터포털 제한 없음, 출처표시)","License (Public Data Portal: no restriction on use, attribution)",메타
+dataset_version,text,데이터셋 버전 식별자,Dataset version identifier,메타

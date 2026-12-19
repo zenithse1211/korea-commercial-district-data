@@ -1,0 +1,231 @@
+{
+  "query": {
+    "lat": 37.4979,
+    "lng": 127.0276,
+    "radius_m": 500
+  },
+  "area": {
+    "sigungu_cd": "11680",
+    "sigungu_kr": "강남구",
+    "sigungu_en": "Gangnam-gu",
+    "adong_cd": "11680640",
+    "adong_kr": "역삼1동",
+    "adong_en": "Yeoksam 1-dong",
+    "adong_basis": "dominant_store_dong_in_radius",
+    "real_estate_unit": "sigungu"
+  },
+  "stores": {
+    "total_count": 6639,
+    "by_category": [
+      {
+        "code": "M1",
+        "name_en": "Science & Technology",
+        "name_kr": "과학·기술",
+        "count": 2386,
+        "ratio": 0.3594
+      },
+      {
+        "code": "I2",
+        "name_en": "Food & Beverage",
+        "name_kr": "음식",
+        "count": 1123,
+        "ratio": 0.1692
+      },
+      {
+        "code": "G2",
+        "name_en": "Retail",
+        "name_kr": "소매",
+        "count": 758,
+        "ratio": 0.1142
+      },
+      {
+        "code": "P1",
+        "name_en": "Education",
+        "name_kr": "교육",
+        "count": 685,
+        "ratio": 0.1032
+      },
+      {
+        "code": "Q1",
+        "name_en": "Health & Medical",
+        "name_kr": "보건의료",
+        "count": 522,
+        "ratio": 0.0786
+      },
+      {
+        "code": "L1",
+        "name_en": "Real Estate",
+        "name_kr": "부동산",
+        "count": 340,
+        "ratio": 0.0512
+      },
+      {
+        "code": "S2",
+        "name_en": "Repair & Personal Services",
+        "name_kr": "수리·개인",
+        "count": 316,
+        "ratio": 0.0476
+      },
+      {
+        "code": "N1",
+        "name_en": "Facility Management & Rental",
+        "name_kr": "시설관리·임대",
+        "count": 292,
+        "ratio": 0.044
+      },
+      {
+        "code": "R1",
+        "name_en": "Arts & Sports",
+        "name_kr": "예술·스포츠",
+        "count": 168,
+        "ratio": 0.0253
+      },
+      {
+        "code": "I1",
+        "name_en": "Accommodation",
+        "name_kr": "숙박",
+        "count": 49,
+        "ratio": 0.0074
+      }
+    ],
+    "top_subcategories": [
+      {
+        "code": "M107",
+        "name_en": "Headquarters & Management Consulting",
+        "name_kr": "본사·경영 컨설팅",
+        "major_code": "M1",
+        "major_name_en": "Science & Technology",
+        "count": 878,
+        "ratio": 0.1322
+      },
+      {
+        "code": "Q102",
+        "name_en": "Clinics",
+        "name_kr": "의원",
+        "major_code": "Q1",
+        "major_name_en": "Health & Medical",
+        "count": 513,
+        "ratio": 0.0773
+      },
+      {
+        "code": "M105",
+        "name_en": "Advertising",
+        "name_kr": "광고",
+        "major_code": "M1",
+        "major_name_en": "Science & Technology",
+        "count": 477,
+        "ratio": 0.0718
+      },
+      {
+        "code": "I201",
+        "name_en": "Korean Cuisine",
+        "name_kr": "한식",
+        "major_code": "I2",
+        "major_name_en": "Food & Beverage",
+        "count": 409,
+        "ratio": 0.0616
+      },
+      {
+        "code": "M104",
+        "name_en": "Accounting & Tax Services",
+        "name_kr": "회계·세무",
+        "major_code": "M1",
+        "major_name_en": "Science & Technology",
+        "count": 389,
+        "ratio": 0.0586
+      }
+    ]
+  },
+  "real_estate_12m": {
+    "period": "2025-12~2026-11",
+    "unit": "sigungu",
+    "apartment_trade": {
+      "count": 2498,
+      "median_price_manwon": 263000.0
+    },
+    "commercial_trade": {
+      "count": 1020,
+      "median_price_manwon": 85000.0
+    },
+    "note": "Completed 12-month window (2025-12 to 2026-11; partial month 2026-12 excluded). Cancelled transactions (cdealType='O') and non-positive prices excluded. Price unit: KRW 10,000 (만원)."
+  },
+  "demographics": {
+    "reference_month": "2026-11",
+    "total_population": 34243,
+    "age_groups": [
+      {
+        "age_group": "0-19",
+        "count": 2052,
+        "ratio": 0.0599
+      },
+      {
+        "age_group": "20-39",
+        "count": 15506,
+        "ratio": 0.4528
+      },
+      {
+        "age_group": "40-59",
+        "count": 10827,
+        "ratio": 0.3162
+      },
+      {
+        "age_group": "60+",
+        "count": 5858,
+        "ratio": 0.1711
+      }
+    ]
+  },
+  "metadata": {
+    "api_version": "1.1.0",
+    "data_reference_dates": {
+      "stores": "2026-09-30",
+      "demographics": "2026-11",
+      "real_estate": "2025-12~2026-11"
+    },
+    "sources": [
+      {
+        "dataset": "Commercial Area (Store) Information",
+        "dataset_kr": "소상공인시장진흥공단_상가(상권)정보_20260930",
+        "provider_kr": "소상공인시장진흥공단",
+        "provider_en": "Small Enterprise and Market Service (SEMAS)",
+        "url": "https://www.data.go.kr/data/15083033/fileData.do",
+        "reference_date": "2026-09-30",
+        "license": "이용허락범위 제한 없음 (Public Data Portal: unrestricted use with source attribution; 공공누리 1유형/출처표시 요건 충족)"
+      },
+      {
+        "dataset": "Apartment Housing Transaction Price (detailed)",
+        "dataset_kr": "국토교통부_아파트 매매 실거래가 상세 자료",
+        "provider_kr": "국토교통부",
+        "provider_en": "Ministry of Land, Infrastructure and Transport (MOLIT)",
+        "url": "https://www.data.go.kr/data/15126468/openapi.do",
+        "reference_period": "2025-12~2026-11",
+        "license": "이용허락범위 제한 없음 (Public Data Portal: unrestricted use with source attribution; 공공누리 1유형/출처표시 요건 충족)"
+      },
+      {
+        "dataset": "Commercial and Office Building Transaction Price",
+        "dataset_kr": "국토교통부_상업업무용 부동산 매매 실거래가 자료",
+        "provider_kr": "국토교통부",
+        "provider_en": "Ministry of Land, Infrastructure and Transport (MOLIT)",
+        "url": "https://www.data.go.kr/data/15126463/openapi.do",
+        "reference_period": "2025-12~2026-11",
+        "license": "이용허락범위 제한 없음 (Public Data Portal: unrestricted use with source attribution; 공공누리 1유형/출처표시 요건 충족)"
+      },
+      {
+        "dataset": "Resident Registration Population by Administrative Dong (sex/age)",
+        "dataset_kr": "행정안전부_행정동별(통반단위) 성/연령별 주민등록 인구수",
+        "provider_kr": "행정안전부",
+        "provider_en": "Ministry of the Interior and Safety (MOIS)",
+        "url": "https://www.data.go.kr/data/15108072/openapi.do",
+        "reference_date": "2026-11",
+        "license": "이용허락범위 제한 없음 (Public Data Portal: unrestricted use with source attribution; 공공누리 1유형/출처표시 요건 충족)"
+      }
+    ],
+    "notes": [
+      "Stores: counted within radius_m of the query point using Haversine distance on the SEMAS store dataset (reference date 2026-09-30), covered districts only.",
+      "Area: administrative dong with the most stores inside the radius; ties broken by nearest store; if no store is inside the radius, the dong of the nearest store (within 500 m) is used.",
+      "Real estate: district (sigungu) level, completed 12 months 2025-12~2026-11; cancelled and non-positive-price rows excluded; median in KRW 10,000.",
+      "Demographics: MOIS resident registration population by administrative dong, 2026-11; age groups 0-19, 20-39, 40-59, 60+.",
+      "Derived from public data; not sponsored or endorsed by the data providers. Attribution: SEMAS, MOLIT, MOIS (Public Data Portal, no restriction on use)."
+    ]
+  }
+}
