@@ -36,9 +36,19 @@ GET {API_BASE}/v1/area-summary?lat={lat}&lng={lng}&radius={radius}
 ```
 
 - `API_BASE`: `https://krdata-api.krdata.workers.dev` (production host, Cloudflare Workers + D1). Website: `https://krdata-commercial-area.pages.dev`.
-- No API key is required today. When x402 pay-per-call is enabled, an unpaid request returns
-  **HTTP 402** with payment instructions: stop, tell the user the price (TBD / placeholder) and
-  ask before paying. Never pay automatically.
+- Paid variant: `GET {API_BASE}/v1/x402/area-summary?lat={lat}&lng={lng}&radius={radius}` — live at $0.01 USDC on Base per call (x402).
+- The free endpoint `GET {API_BASE}/v1/area-summary` needs no API key.
+- Paid endpoint (live): `GET {API_BASE}/v1/x402/area-summary` — same parameters and same JSON,
+  **$0.01 USDC on Base per call** via x402. An unpaid request returns **HTTP 402** with the
+  x402 PaymentRequirements: JSON body (v1) `accepts[0]` = `{scheme: "exact", network: "base",
+  maxAmountRequired: "10000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  payTo: "0xf1e305e23ede4fcd02f053f2265addf43ca18c21", ...}`, plus a `PAYMENT-REQUIRED` header
+  (base64 x402 v2: `network: "eip155:8453"`, `amount: "10000"`).
+  **On HTTP 402: stop, tell the user the price ($0.01 USDC on Base) and ask before paying.
+  Never pay automatically.** To pay, resend with the base64 PaymentPayload in `X-PAYMENT`
+  (x402 v1) or `PAYMENT-SIGNATURE` (x402 v2); a settled call returns `200 OK` with the same
+  JSON and `X-PAYMENT-RESPONSE` / `PAYMENT-RESPONSE` header. Verification/settlement failure → 402.
+- x402 discovery metadata: `GET {API_BASE}/.well-known/x402.json` (also `/.well-known/x402`, `/x402`).
 - `GET {API_BASE}/health` → liveness; `GET {API_BASE}/` → self-describing index.
 
 ### Parameters
@@ -113,7 +123,7 @@ Body: `{"error": {"code": "...", "message": "...", "details"?: {...}}}`
 | 404 | `NOT_FOUND` | Wrong path — check `API_BASE` and endpoint spelling. |
 | 405 | `METHOD_NOT_ALLOWED` | Use GET (or HEAD). |
 | 500 | `INTERNAL_ERROR` | Transient server error — retry once, then report. |
-| 402 | (x402) | Payment required when pay-per-call is enabled — ask the user before paying. |
+| 402 | `PAYMENT_REQUIRED` | x402 endpoint only: unpaid or invalid payment (body is the x402 PaymentRequirements JSON), or verification/settlement failed. Ask the user before paying; never pay automatically. |
 
 If a network error or non-JSON response occurs, report it plainly and do not fabricate a result.
 
@@ -141,7 +151,8 @@ Korean: 출처 — 소상공인시장진흥공단 상가(상권)정보(2026-09-3
 
 ## Pricing
 
-- Not enabled yet: the API is free and needs no key today. Planned pay-per-call via x402 (USDC on Base) — price TBD.
+- Free: `GET /v1/area-summary` is free and needs no key today.
+- Paid (live): `GET /v1/x402/area-summary` — **$0.01 per call**, pay-per-call via x402 (USDC on Base; `payTo` `0xf1e305e23ede4fcd02f053f2265addf43ca18c21`; discovery `/.well-known/x402.json`).
 - Free sample response: `https://krdata-commercial-area.pages.dev/samples/area-summary-gangnam-station-500m.json`
 - Full machine-readable overview: `https://krdata-commercial-area.pages.dev/llms.txt`
 - Repository: https://github.com/zenithse1211/korea-commercial-district-data

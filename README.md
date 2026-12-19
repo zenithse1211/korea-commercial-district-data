@@ -35,7 +35,7 @@ curl -s "https://krdata-api.krdata.workers.dev/v1/area-summary?lat=37.4979&lng=1
 | `lat`, `lng` | yes | WGS84 decimal degrees |
 | `radius` | no | metres, default 500, allowed 100–2000 (alias `radius_m`) |
 
-Endpoints: `GET /v1/area-summary` (summary), `GET /health` (liveness), `GET /` (self-describing index). No API key is required today. A planned pay-per-call mode (x402, USDC on Base) is not enabled; when it is, an unpaid request returns HTTP 402 with payment instructions.
+Endpoints: `GET /v1/area-summary` (free summary — demo / browser extension), `GET /v1/x402/area-summary` (paid summary via x402, $0.01 USDC on Base per call), `GET /.well-known/x402.json` (x402 discovery metadata; also `/.well-known/x402` and `/x402`), `GET /health` (liveness), `GET /` (self-describing index). The free endpoint needs no API key. The x402 endpoint is live: an unpaid request returns HTTP 402 with x402 PaymentRequirements — v1 JSON body (`x402Version: 1`, `accepts[0]`: `scheme: "exact"`, `network: "base"`, `maxAmountRequired: "10000"`, USDC asset `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`, `payTo: "0xf1e305e23ede4fcd02f053f2265addf43ca18c21"`, `resource: "https://krdata-api.krdata.workers.dev/v1/x402/area-summary"`, `mimeType: "application/json"`) plus a `PAYMENT-REQUIRED` header (base64 x402 v2 PaymentRequired: `network: "eip155:8453"`, `amount: "10000"`). To pay, resend with a base64 PaymentPayload in `X-PAYMENT` (x402 v1) or `PAYMENT-SIGNATURE` (x402 v2); after facilitator verification and on-chain settlement the response is `200 OK` with the same JSON as `/v1/area-summary` and an `X-PAYMENT-RESPONSE` / `PAYMENT-RESPONSE` header (base64 SettlementResponse). A failed verification or settlement returns HTTP 402. Out-of-coverage points return `404 OUT_OF_COVERAGE` before settlement (not charged). Facilitator: `https://facilitator.payai.network` (keyless).
 
 What one response contains (`200 OK`):
 
@@ -48,7 +48,27 @@ What one response contains (`200 OK`):
 - `real_estate_12m` — district-level apartment and commercial trade count and median price (만원)
 - `metadata` — `api_version`, `data_reference_dates`, `sources[]`, `notes[]`
 
-Errors return `{"error": {"code", "message", "details"?}}`: `400 MISSING_PARAMETER` / `INVALID_PARAMETER`, `404 OUT_OF_COVERAGE` (point is not within 500 m of a covered store, e.g. outside Seoul), `404 NOT_FOUND`, `405 METHOD_NOT_ALLOWED`, `500 INTERNAL_ERROR`.
+Errors return `{"error": {"code", "message", "details"?}}`: `400 MISSING_PARAMETER` / `INVALID_PARAMETER`, `402 PAYMENT_REQUIRED` (x402 endpoint only — unpaid or invalid payment, body is the x402 PaymentRequirements JSON — or verification/settlement failed), `404 OUT_OF_COVERAGE` (point is not within 500 m of a covered store, e.g. outside Seoul), `404 NOT_FOUND`, `405 METHOD_NOT_ALLOWED`, `500 INTERNAL_ERROR`.
+
+### Paid x402 endpoint (live)
+
+```bash
+# 1) Unpaid request → HTTP 402 + PaymentRequirements ($0.01 USDC on Base)
+curl -i "https://krdata-api.krdata.workers.dev/v1/x402/area-summary?lat=37.4979&lng=127.0276&radius=500"
+# 2) Resend with the x402 PaymentPayload base64-encoded in X-PAYMENT (v1) or PAYMENT-SIGNATURE (v2)
+#    → HTTP 200 + same JSON + X-PAYMENT-RESPONSE / PAYMENT-RESPONSE
+# Discovery metadata: https://krdata-api.krdata.workers.dev/.well-known/x402.json
+```
+
+| x402 item | Value |
+|---|---|
+| Price | $0.01 per call = `10000` atomic units of USDC (6 decimals) |
+| Asset | USDC on Base mainnet `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` |
+| Network | `base` (x402 v1) / `eip155:8453` (x402 v2) |
+| Pay to | `0xf1e305e23ede4fcd02f053f2265addf43ca18c21` |
+| Scheme | `exact` (EIP-3009 transferWithAuthorization) |
+| Facilitator | `https://facilitator.payai.network` (`/verify`, `/settle`) |
+| Discovery | `GET /.well-known/x402.json` (also `/.well-known/x402`, `/x402`) |
 
 Verified reference points (500 m):
 
@@ -125,7 +145,8 @@ Required attribution when presenting figures:
 
 - **무료 샘플(이 저장소):** 강남구 22개 행정동 — `samples/`의 CSV·Parquet (전체와 같은 75개 열)
 - **전체 데이터(유료 — $29 일회성):** 서울 25개 구 427개 행정동(점포 552,422개, 기준일 2026-09-30) — CSV·Parquet. Polar에서 바로 구매 및 다운로드: https://buy.polar.sh/polar_cl_dM96fr1q47tc2mpbCijip29nuEHjT9CI08WeC41U4aZ (문의: **zenithse1211@gmail.com**)
-- **라이브 API:** `https://krdata-api.krdata.workers.dev/v1/area-summary?lat={위도}&lng={경도}&radius={반경}` (현재 무료·키 불필요, 반경 100~2000 m)
+- **라이브 API(무료):** `https://krdata-api.krdata.workers.dev/v1/area-summary?lat={위도}&lng={경도}&radius={반경}` (무료·키 불필요, 반경 100~2000 m)
+- **x402 유료 API(라이브):** `GET https://krdata-api.krdata.workers.dev/v1/x402/area-summary?lat={위도}&lng={경도}&radius={반경}` — 호출당 **$0.01 USDC on Base**. 미결제 시 HTTP 402와 결제 요구사항(PaymentRequirements: `network: "base"`/`eip155:8453`, `maxAmountRequired`/`amount: "10000"`, `payTo: 0xf1e305e23ede4fcd02f053f2265addf43ca18c21`) 반환, `X-PAYMENT`(v1)/`PAYMENT-SIGNATURE`(v2) 헤더로 결제. 발견 메타데이터: `https://krdata-api.krdata.workers.dev/.well-known/x402.json`
 - **웹사이트:** https://krdata-commercial-area.pages.dev · **에이전트용 안내:** https://krdata-commercial-area.pages.dev/llms.txt
 - **스키마·열 설명:** [`docs/README_DATA_SCHEMA.md`](docs/README_DATA_SCHEMA.md), [`docs/column_dictionary.csv`](docs/column_dictionary.csv)
 - **출처:** 공공데이터포털 5종(소상공인시장진흥공단 상가(상권)정보, 행정안전부 주민등록 인구·법정동코드, 국토교통부 아파트·상업업무용 실거래가) — 공공누리 제1유형(출처표시). 데이터는 KOGL Type 1, 코드·스킬 문서는 MIT.
