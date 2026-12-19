@@ -11,6 +11,15 @@
 - **Machine-readable overview:** `https://krdata-commercial-area.pages.dev/llms.txt`
 - **Contact:** zenithse1211@gmail.com
 
+### Channels & listings
+
+- **GitHub (this repository — free Gangnam-gu sample, schema, column dictionary, agent skill):** https://github.com/zenithse1211/korea-commercial-district-data
+- **Hugging Face (free Gangnam-gu sample, 22 dongs × 75 columns, CSV + Parquet):** https://huggingface.co/datasets/zenithse/korea-commercial-district-sample
+- **ClawHub agent skill:** https://clawhub.ai/zenithse1211/skills/korea-commercial-district
+- **Apify Actor:** https://apify.com/krdatahub/seoul-commercial-district-api
+- **x402scan listing:** https://www.x402scan.com/server/40a08096-6024-4d5f-b5e7-aeacdc4b419f
+- **Full dataset ($29 one-time, Polar):** https://buy.polar.sh/polar_cl_dM96fr1q47tc2mpbCijip29nuEHjT9CI08WeC41U4aZ
+
 ---
 
 ## Quick facts (release 2026-09)
@@ -121,6 +130,8 @@ A captured sample response for Gangnam Station (500 m) is in [`docs/area-summary
 - **Free sample (this repo):** Gangnam-gu only — 22 of the 427 administrative dongs, same 75 columns as the full dataset. Use it to evaluate the schema, test your pipeline, or build examples.
 - **Full dataset (paid — $29 one-time):** all **427 administrative dongs across all 25 districts of Seoul**, 552,422 stores — CSV and Parquet, same schema. Instant download via Polar: https://buy.polar.sh/polar_cl_dM96fr1q47tc2mpbCijip29nuEHjT9CI08WeC41U4aZ (questions: **zenithse1211@gmail.com**). The full files are not distributed in this repository.
 - **Free sample on Hugging Face:** https://huggingface.co/datasets/zenithse/korea-commercial-district-sample — the same 22-dong Gangnam-gu sample (CSV + Parquet) with a dataset card.
+- **Agent skill on ClawHub:** https://clawhub.ai/zenithse1211/skills/korea-commercial-district
+- **Apify Actor:** https://apify.com/krdatahub/seoul-commercial-district-api (run on Apify and export JSON/CSV/Excel)
 
 ### Quick load
 
@@ -166,6 +177,7 @@ Required attribution when presenting figures:
 - **Live API:** https://krdata-dart-api.krdata.workers.dev
 - **GitHub (free 10-company sample, schema, agent skill):** https://github.com/zenithse1211/korea-dart-english-financials
 - **Hugging Face (free 10-company sample):** https://huggingface.co/datasets/zenithse/korea-dart-english-financials-sample
+- **ClawHub agent skill:** https://clawhub.ai/zenithse1211/skills/korea-dart-english-financials
 - **x402scan listing:** https://www.x402scan.com/server/3de6e9a1-9ebb-4099-9c11-f72ac490afa0
 - **Full 350-company dataset ($29 one-time):** https://buy.polar.sh/polar_cl_offWzs6OtCADp8di6Xzr5QXRA8nlWEROMvFHd43j6O4
 
@@ -180,10 +192,11 @@ Required attribution when presenting figures:
 - **x402 유료 API(라이브):** `GET https://krdata-api.krdata.workers.dev/v1/x402/area-summary?lat={위도}&lng={경도}&radius={반경}` — 호출당 **$0.01 USDC on Base**. 미결제 시 HTTP 402와 결제 요구사항(PaymentRequirements: `network: "base"`/`eip155:8453`, `maxAmountRequired`/`amount: "10000"`, `payTo: 0xf1e305e23ede4fcd02f053f2265addf43ca18c21`) 반환, `X-PAYMENT`(v1)/`PAYMENT-SIGNATURE`(v2) 헤더로 결제. 발견 메타데이터: `https://krdata-api.krdata.workers.dev/.well-known/x402.json`
 - **OpenAPI 발견 문서:** `https://krdata-api.krdata.workers.dev/openapi.json` (OpenAPI 3.1.0 — 유료 경로 `GET /v1/x402/area-summary`와 `x-payment-info` $0.01 포함, x402scan이 읽는 문서) · **x402scan 등재:** https://www.x402scan.com/server/40a08096-6024-4d5f-b5e7-aeacdc4b419f
 - **Hugging Face 샘플:** https://huggingface.co/datasets/zenithse/korea-commercial-district-sample
+- **GitHub 저장소(무료 강남구 샘플·스키마·에이전트 스킬):** https://github.com/zenithse1211/korea-commercial-district-data · **ClawHub 스킬:** https://clawhub.ai/zenithse1211/skills/korea-commercial-district · **Apify Actor:** https://apify.com/krdatahub/seoul-commercial-district-api
 - **웹사이트:** https://krdata-commercial-area.pages.dev · **에이전트용 안내:** https://krdata-commercial-area.pages.dev/llms.txt
 - **스키마·열 설명:** [`docs/README_DATA_SCHEMA.md`](docs/README_DATA_SCHEMA.md), [`docs/column_dictionary.csv`](docs/column_dictionary.csv)
 - **출처:** 공공데이터포털 5종(소상공인시장진흥공단 상가(상권)정보, 행정안전부 주민등록 인구·법정동코드, 국토교통부 아파트·상업업무용 실거래가) — 공공누리 제1유형(출처표시). 데이터는 KOGL Type 1, 코드·스킬 문서는 MIT.
-- **같은 운영자의 다른 데이터셋(KR Data Hub):** 한국 상장사 350개사 영문 재무제표·90일 공시 — API https://krdata-dart-api.krdata.workers.dev · GitHub https://github.com/zenithse1211/korea-dart-english-financials · Hugging Face https://huggingface.co/datasets/zenithse/korea-dart-english-financials-sample · 전체 데이터셋($29) https://buy.polar.sh/polar_cl_offWzs6OtCADp8di6Xzr5QXRA8nlWEROMvFHd43j6O4
+- **같은 운영자의 다른 데이터셋(KR Data Hub):** 한국 상장사 350개사 영문 재무제표·90일 공시 — API https://krdata-dart-api.krdata.workers.dev · GitHub https://github.com/zenithse1211/korea-dart-english-financials · Hugging Face https://huggingface.co/datasets/zenithse/korea-dart-english-financials-sample · x402scan https://www.x402scan.com/server/3de6e9a1-9ebb-4099-9c11-f72ac490afa0 · ClawHub https://clawhub.ai/zenithse1211/skills/korea-dart-english-financials · 전체 데이터셋($29) https://buy.polar.sh/polar_cl_offWzs6OtCADp8di6Xzr5QXRA8nlWEROMvFHd43j6O4
 - **문의:** zenithse1211@gmail.com
 
 ---

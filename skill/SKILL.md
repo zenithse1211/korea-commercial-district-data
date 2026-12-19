@@ -158,4 +158,17 @@ Korean: 출처 — 소상공인시장진흥공단 상가(상권)정보(2026-09-3
 - Free sample response: `https://krdata-commercial-area.pages.dev/samples/area-summary-gangnam-station-500m.json`
 - Full machine-readable overview: `https://krdata-commercial-area.pages.dev/llms.txt`
 - Repository: https://github.com/zenithse1211/korea-commercial-district-data
+- ClawHub skill: https://clawhub.ai/zenithse1211/skills/korea-commercial-district
+- Apify Actor: https://apify.com/krdatahub/seoul-commercial-district-api
 - Support: zenithse1211@gmail.com
+
+## Related dataset (KR Data Hub) — Korean DART English Financials & Disclosures
+
+A companion dataset from the same publisher: English financial statements (FY2021–FY2025 annual, 2025 Q1–Q4, 33 standardized metrics + ratios) and 90-day tagged disclosure records for 350 Korean listed companies (KOSPI 200 + KOSDAQ 150), via x402 ($0.01–$0.05 USDC on Base per call).
+
+- Live API: https://krdata-dart-api.krdata.workers.dev
+- GitHub (free 10-company sample, agent skill): https://github.com/zenithse1211/korea-dart-english-financials
+- Hugging Face (free 10-company sample): https://huggingface.co/datasets/zenithse/korea-dart-english-financials-sample
+- ClawHub skill: https://clawhub.ai/zenithse1211/skills/korea-dart-english-financials
+- x402scan listing: https://www.x402scan.com/server/3de6e9a1-9ebb-4099-9c11-f72ac490afa0
+- Full 350-company dataset ($29 one-time): https://buy.polar.sh/polar_cl_offWzs6OtCADp8di6Xzr5QXRA8nlWEROMvFHd43j6O4
