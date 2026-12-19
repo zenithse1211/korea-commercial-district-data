@@ -159,6 +159,18 @@ Required attribution when presenting figures:
 
 ---
 
+## More from KR Data Hub
+
+**Korean DART English Financials & Disclosures** — a companion dataset from the same publisher: English financial statements (FY2021–FY2025 annual, 2025 Q1–Q4) and 90-day tagged disclosure records for 350 Korean listed companies (KOSPI 200 + KOSDAQ 150), normalized from the FSS Open DART English API.
+
+- **Live API:** https://krdata-dart-api.krdata.workers.dev
+- **GitHub (free 10-company sample, schema, agent skill):** https://github.com/zenithse1211/korea-dart-english-financials
+- **Hugging Face (free 10-company sample):** https://huggingface.co/datasets/zenithse/korea-dart-english-financials-sample
+- **x402scan listing:** https://www.x402scan.com/server/3de6e9a1-9ebb-4099-9c11-f72ac490afa0
+- **Full 350-company dataset ($29 one-time):** https://buy.polar.sh/polar_cl_offWzs6OtCADp8di6Xzr5QXRA8nlWEROMvFHd43j6O4
+
+---
+
 ## 한국어 요약
 
 서울 25개 자치구 **427개 행정동**의 상권 통계 데이터입니다. 행정동 1개를 1행(총 75개 열)으로 정리했습니다: 업종별 점포 수(대분류 10종·상위 중분류 3종), 주민등록 인구·연령 구조(4구간), 소속 자치구의 최근 12개월 아파트·상업업무용 실거래 지표. 개별 점포명·연락처·주소·좌표 등 개인 식별 정보는 포함하지 않은 집계 통계입니다.
@@ -171,6 +183,7 @@ Required attribution when presenting figures:
 - **웹사이트:** https://krdata-commercial-area.pages.dev · **에이전트용 안내:** https://krdata-commercial-area.pages.dev/llms.txt
 - **스키마·열 설명:** [`docs/README_DATA_SCHEMA.md`](docs/README_DATA_SCHEMA.md), [`docs/column_dictionary.csv`](docs/column_dictionary.csv)
 - **출처:** 공공데이터포털 5종(소상공인시장진흥공단 상가(상권)정보, 행정안전부 주민등록 인구·법정동코드, 국토교통부 아파트·상업업무용 실거래가) — 공공누리 제1유형(출처표시). 데이터는 KOGL Type 1, 코드·스킬 문서는 MIT.
+- **같은 운영자의 다른 데이터셋(KR Data Hub):** 한국 상장사 350개사 영문 재무제표·90일 공시 — API https://krdata-dart-api.krdata.workers.dev · GitHub https://github.com/zenithse1211/korea-dart-english-financials · Hugging Face https://huggingface.co/datasets/zenithse/korea-dart-english-financials-sample · 전체 데이터셋($29) https://buy.polar.sh/polar_cl_offWzs6OtCADp8di6Xzr5QXRA8nlWEROMvFHd43j6O4
 - **문의:** zenithse1211@gmail.com
 
 ---
