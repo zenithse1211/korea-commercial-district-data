@@ -49,6 +49,8 @@ GET {API_BASE}/v1/area-summary?lat={lat}&lng={lng}&radius={radius}
   (x402 v1) or `PAYMENT-SIGNATURE` (x402 v2); a settled call returns `200 OK` with the same
   JSON and `X-PAYMENT-RESPONSE` / `PAYMENT-RESPONSE` header. Verification/settlement failure → 402.
 - x402 discovery metadata: `GET {API_BASE}/.well-known/x402.json` (also `/.well-known/x402`, `/x402`).
+- OpenAPI 3.1.0 discovery spec: `GET {API_BASE}/openapi.json` → both routes (free `/v1/area-summary` with `security: []`; paid `/v1/x402/area-summary` with `x-payment-info` $0.01 fixed USD and x402 protocol details). This is the document x402 directories (x402scan) read to discover the API and its price.
+- Live x402scan listing: https://www.x402scan.com/server/40a08096-6024-4d5f-b5e7-aeacdc4b419f
 - `GET {API_BASE}/health` → liveness; `GET {API_BASE}/` → self-describing index.
 
 ### Parameters
@@ -152,7 +154,10 @@ Korean: 출처 — 소상공인시장진흥공단 상가(상권)정보(2026-09-3
 ## Pricing
 
 - Free: `GET /v1/area-summary` is free and needs no key today.
-- Paid (live): `GET /v1/x402/area-summary` — **$0.01 per call**, pay-per-call via x402 (USDC on Base; `payTo` `0xf1e305e23ede4fcd02f053f2265addf43ca18c21`; discovery `/.well-known/x402.json`).
+- Paid (live): `GET /v1/x402/area-summary` — **$0.01 per call**, pay-per-call via x402 (USDC on Base; `payTo` `0xf1e305e23ede4fcd02f053f2265addf43ca18c21`; discovery `/.well-known/x402.json` and OpenAPI 3.1.0 at `https://krdata-api.krdata.workers.dev/openapi.json`).
+- x402scan listing (live): https://www.x402scan.com/server/40a08096-6024-4d5f-b5e7-aeacdc4b419f
+- Free sample dataset on Hugging Face: https://huggingface.co/datasets/zenithse/korea-commercial-district-sample
+- Full dataset ($29 one-time, 427 dongs, CSV + Parquet): https://buy.polar.sh/polar_cl_dM96fr1q47tc2mpbCijip29nuEHjT9CI08WeC41U4aZ
 - Free sample response: `https://krdata-commercial-area.pages.dev/samples/area-summary-gangnam-station-500m.json`
 - Full machine-readable overview: `https://krdata-commercial-area.pages.dev/llms.txt`
 - Repository: https://github.com/zenithse1211/korea-commercial-district-data
