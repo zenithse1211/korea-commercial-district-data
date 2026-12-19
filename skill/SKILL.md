@@ -1,7 +1,7 @@
 ---
 name: korea-commercial-district
 description: Query Seoul commercial-district statistics with the Commercial Area Summary API — store counts by business category, administrative-dong population and age groups, and 12-month apartment/commercial real-estate trade metrics around a point and radius. Use when a user asks about shops, business mix, local population, or property-market context for a location in Seoul, or when an agent needs grounded Korean commercial-area figures instead of guessing.
-version: 0.1.0
+version: 0.1.1
 license: MIT (skill document); data derived from Korean public data — KOGL Type 1, attribution required (see Attribution)
 homepage: https://krdata-commercial-area.pages.dev/
 repository: https://github.com/zenithse1211/korea-commercial-district-data
