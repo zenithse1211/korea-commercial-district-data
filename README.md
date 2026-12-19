@@ -168,6 +168,10 @@ Required attribution when presenting figures:
 >
 > 출처: 소상공인시장진흥공단 상가(상권)정보(2026-09-30) · 행정안전부 주민등록 인구(2026-11) · 국토교통부 실거래가(2025-12~2026-11), 공공데이터포털 가공.
 
+### Purchase terms & refunds
+
+Payments are processed by our merchant of record, Polar (polar.sh), whose terms also apply. Free Gangnam-gu sample available before purchase; digital download refunds follow Polar Buyer Terms (10-day review window) and applicable consumer laws. 구매 전 무료 강남구 샘플을 제공하며, 디지털 다운로드 환불은 Polar 구매자 약관(10일 검토 기간)과 관련 소비자 보호 법령에 따릅니다.
+
 ---
 
 ## More from KR Data Hub

@@ -161,6 +161,7 @@ Korean: 출처 — 소상공인시장진흥공단 상가(상권)정보(2026-09-3
 - ClawHub skill: https://clawhub.ai/zenithse1211/skills/korea-commercial-district
 - Apify Actor: https://apify.com/krdatahub/seoul-commercial-district-api
 - Support: zenithse1211@gmail.com
+- **Refunds:** free Gangnam-gu sample available before purchase; digital download refunds follow Polar Buyer Terms (10-day review window) and applicable consumer laws.
 
 ## Related dataset (KR Data Hub) — Korean DART English Financials & Disclosures
 
