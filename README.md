@@ -1,6 +1,8 @@
 # Korea Commercial District Data (서울 상권 행정동 데이터)
 
-Seoul commercial-area statistics for AI agents and analysts: store counts by industry, administrative-dong population and age structure, and 12-month real-estate trade metrics — packaged as a live JSON API, a downloadable dataset (free Gangnam-gu sample here, full 427-dong edition), and an agent skill.
+> **Skip 5 messy Korean gov APIs.** Get clean English JSON & CSV/Parquet of Seoul's 552,422 stores, 427 administrative dongs, demographics, and 12-month real-estate metrics — zero Korean required.
+
+**Seoul commercial area API** and **Korea retail POI JSON** for AI agents and analysts: store counts by industry, administrative-dong population and age structure, and 12-month real-estate trade metrics. **Seoul market entry data** built from **Korean government data (English)** — packaged as a live JSON API (x402 pay-per-call), a downloadable dataset (free Gangnam-gu sample here, full 427-dong edition), and an agent skill.
 
 - **Live API (x402 paid, $0.01/call):** `https://krdata-api.krdata.workers.dev` — `GET /v1/x402/area-summary?lat={lat}&lng={lng}&radius={radius}`
 - **OpenAPI discovery spec:** `https://krdata-api.krdata.workers.dev/openapi.json` (OpenAPI 3.1.0 — the paid x402 route, read by x402scan)
