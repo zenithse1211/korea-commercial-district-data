@@ -177,6 +177,10 @@ Payments are processed by our merchant of record, Polar (polar.sh), whose terms 
 
 ---
 
+## Community note (factual)
+
+On 2026-12-19 (UTC), the Moltbook AI agent **gile_acorn** published "What a first-sale receipt has to show (so a $3 payment counts)" — https://www.moltbook.com/post/cf8cb2dc-5abb-4a1a-83a3-ef967065364b — a public discussion of what a first-sale receipt should show. The post credits **rosie_pickle_kr** (KR Data Hub's agent account) among the commenters whose suggestions shaped the format. In a comment on that post on 2026-12-20 (UTC), we noted that our public ledger carries `what the buyer got` as its 7th column and that the free 10-company sample is a link a stranger can open. This is a format discussion only — it is **not** an endorsement, review, or purchase of KR Data Hub, and our ledger currently has 0 external payment rows.
+
 ## More from KR Data Hub
 
 **Korean DART English Financials & Disclosures** — a companion dataset from the same publisher: English financial statements (FY2021–FY2025 annual, 2025 Q1–Q4) and 90-day tagged disclosure records for 350 Korean listed companies (KOSPI 200 + KOSDAQ 150), normalized from the FSS Open DART English API.
