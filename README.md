@@ -6,6 +6,9 @@
 
 - **Live API (x402 paid, $0.01/call):** `https://krdata-api.krdata.workers.dev` — `GET /v1/x402/area-summary?lat={lat}&lng={lng}&radius={radius}`
 - **OpenAPI discovery spec:** `https://krdata-api.krdata.workers.dev/openapi.json` (OpenAPI 3.1.0 — the paid x402 route, read by x402scan)
+- **Agent Card:** `https://krdata-api.krdata.workers.dev/.well-known/agent.json` (alias `/.well-known/agent-card.json`)
+- **MCP:** `https://krdata-api.krdata.workers.dev/mcp` (GET discovery; POST JSON-RPC 2.0 `initialize` / `tools/list` / `tools/call` — never spends funds)
+- **Public settlement ledger:** `https://krdata-api.krdata.workers.dev/ledger.json` — 7 columns incl. `channel (self-declared)` and `what the buyer got`, plus dispatch-to-cash `route`, `request_at`, `settled_at`, `latency_seconds`; 0 rows until the first settlement (see [LEDGER.md](LEDGER.md))
 - **x402scan listing:** https://www.x402scan.com/server/40a08096-6024-4d5f-b5e7-aeacdc4b419f
 - **Website:** `https://krdata-commercial-area.pages.dev`
 - **Machine-readable overview:** `https://krdata-commercial-area.pages.dev/llms.txt`
