@@ -24,7 +24,7 @@ not investment, legal, tax, or business advice.**
 - "How many shops are around Gangnam Station, and what kinds?" → `area-summary` at the station, radius 500.
 - "What is the population / age mix of the dong near this address?" → `area-summary`.
 - "What do apartment / commercial property trades look like in that district?" → `real_estate_12m` in the response.
-- "Compare two nearby spots" → call twice with each point (same radius) and compare fields yourself.
+- "Compare two nearby spots" → **free** `GET /v1/compare?lat1={lat}&lng1={lng}&lat2={lat}&lng2={lng}&radius=500` (2 sites per call, no API key; 30 requests/minute and 50 calls/day per IP) returns both candidates and a `comparison[]` with percentage-point differences; or call `area-summary` twice and compare yourself.
 
 Do **not** use it for locations outside Seoul — beyond 500 m of any covered store the API returns `404 OUT_OF_COVERAGE`.
 Do **not** use it to look up individual businesses, contacts, or personal data (the API has none).
@@ -49,6 +49,18 @@ GET {API_BASE}/v1/x402/area-summary?lat={lat}&lng={lng}&radius={radius}
 - OpenAPI 3.1.0 discovery spec: `GET {API_BASE}/openapi.json` → the paid route `GET /v1/x402/area-summary` with `x-payment-info` $0.01 fixed USD and x402 protocol details. This is the document x402 directories (x402scan) read to discover the API and its price.
 - Live x402scan listing: https://www.x402scan.com/server/40a08096-6024-4d5f-b5e7-aeacdc4b419f
 - `GET {API_BASE}/health` → liveness; `GET {API_BASE}/` → self-describing index.
+
+### Free two-site comparison (no API key, no payment)
+
+```
+GET {API_BASE}/v1/compare?lat1={lat1}&lng1={lng1}&lat2={lat2}&lng2={lng2}&radius={radius}
+```
+
+- Free scope: exactly **2 sites per call**, one shared radius (default 500, 100–2000 m). No API key, no payment.
+- Rate limit per IP: **30 requests/minute AND 50 calls/day** (Asia/Seoul calendar day). Over the daily limit → **HTTP 429 `RATE_LIMITED`** with upgrade guidance — **full 427-dong dataset: $29 bundle** (Polar: https://buy.polar.sh/polar_cl_dM96fr1q47tc2mpbCijip29nuEHjT9CI08WeC41U4aZ) or the paid single-site endpoint.
+- Response: `query`, `candidates[]` (A/B: `label`, `query`, `area`, `stores` with `total_count`, `top_category`, `food_beverage_ratio`, `by_category` top 5, `residents`, `property_12m_district`, `living_population` marked `unverified`), `comparison[]` (each row: `metric`, `comparable`, `unit`, and either `reason_en` or `diff_percentage_points` — alias `diff_pp`), `data_as_of`, `sources`, `scoring: "none (no composite site score)"`, `wording`.
+- Same administrative dong for both points → `same_dong: true` and the dong-level residents appear **once** in `common_background` (`comparable: false`); resident comparison rows become `comparable: false` with `reason_en`. Never invent a composite score.
+- 3 or more sites per comparison (`GET /v1/x402/compare`, 3–10 sites, $0.02 USDC per call via x402) is planned and **not enabled yet** — it answers 501 `NOT_ENABLED` and takes no payment.
 
 ### Parameters
 
@@ -124,6 +136,8 @@ Body: `{"error": {"code": "...", "message": "...", "details"?: {...}}}`
 | 405 | `METHOD_NOT_ALLOWED` | Use GET (or HEAD). |
 | 500 | `INTERNAL_ERROR` | Transient server error — retry once, then report. |
 | 402 | `PAYMENT_REQUIRED` | x402 endpoint only: unpaid or invalid payment (body is the x402 PaymentRequirements JSON), or verification/settlement failed. Ask the user before paying; never pay automatically. |
+| 429 | `RATE_LIMITED` | Free `GET /v1/compare` only: over 30 requests/minute or 50 calls/day per IP. The daily-limit body carries upgrade guidance (full 427-dong dataset: $29 bundle). Tell the user the limit and the option; do not retry in a loop. |
+| 501 | `NOT_ENABLED` | `GET /v1/x402/compare` scaffold — paid 3–10 site batch comparison is not enabled yet (no payment requested or accepted). Use the free 2-site `GET /v1/compare` instead. |
 
 If a network error or non-JSON response occurs, report it plainly and do not fabricate a result.
 
@@ -151,6 +165,7 @@ Korean: 출처 — 소상공인시장진흥공단 상가(상권)정보(2026-09-3
 
 ## Pricing
 
+- Free two-site comparison (live, no API key): `GET /v1/compare` — 2 sites per call; 30 requests/minute AND 50 calls/day per IP; over the daily limit HTTP 429 with upgrade guidance (full 427-dong dataset: $29 bundle).
 - API (live, x402 paid): `GET /v1/x402/area-summary` — **$0.01 per call**, pay-per-call via x402 (USDC on Base; `payTo` `0xf1e305e23ede4fcd02f053f2265addf43ca18c21`; discovery `/.well-known/x402.json` and OpenAPI 3.1.0 at `https://krdata-api.krdata.workers.dev/openapi.json`).
 - x402scan listing (live): https://www.x402scan.com/server/40a08096-6024-4d5f-b5e7-aeacdc4b419f
 - Free sample dataset on Hugging Face: https://huggingface.co/datasets/zenithse/korea-commercial-district-sample

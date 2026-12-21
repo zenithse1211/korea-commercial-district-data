@@ -5,6 +5,7 @@
 **Seoul commercial area API** and **Korea retail POI JSON** for AI agents and analysts: store counts by industry, administrative-dong population and age structure, and 12-month real-estate trade metrics. **Seoul market entry data** built from **Korean government data (English)** — packaged as a live JSON API (x402 pay-per-call), a downloadable dataset (free Gangnam-gu sample here, full 427-dong edition), and an agent skill.
 
 - **Live API (x402 paid, $0.01/call):** `https://krdata-api.krdata.workers.dev` — `GET /v1/x402/area-summary?lat={lat}&lng={lng}&radius={radius}`
+- **Free two-site comparison (live, no API key):** `GET https://krdata-api.krdata.workers.dev/v1/compare?lat1={lat1}&lng1={lng1}&lat2={lat2}&lng2={lng2}&radius={radius}` — 2 sites per call, 30 requests/minute and 50 calls/day per IP; over the daily limit HTTP 429 with upgrade guidance (full 427-dong dataset: $29 bundle)
 - **OpenAPI discovery spec:** `https://krdata-api.krdata.workers.dev/openapi.json` (OpenAPI 3.1.0 — the paid x402 route, read by x402scan)
 - **Agent Card:** `https://krdata-api.krdata.workers.dev/.well-known/agent.json` (alias `/.well-known/agent-card.json`)
 - **MCP:** `https://krdata-api.krdata.workers.dev/mcp` (GET discovery; POST JSON-RPC 2.0 `initialize` / `tools/list` / `tools/call` — never spends funds)
@@ -52,7 +53,26 @@ curl -i "https://krdata-api.krdata.workers.dev/v1/x402/area-summary?lat=37.4979&
 | `lat`, `lng` | yes | WGS84 decimal degrees |
 | `radius` | no | metres, default 500, allowed 100–2000 (alias `radius_m`) |
 
-Endpoints: `GET /v1/x402/area-summary` (summary via x402, $0.01 USDC on Base per call), `GET /.well-known/x402.json` (x402 discovery metadata; also `/.well-known/x402` and `/x402`), `GET /openapi.json` (OpenAPI 3.1.0 discovery spec — the paid route with `x-payment-info`; the document x402scan reads), `GET /health` (liveness), `GET /` (self-describing index). The x402 endpoint is live: an unpaid request returns HTTP 402 with x402 PaymentRequirements — v1 JSON body (`x402Version: 1`, `accepts[0]`: `scheme: "exact"`, `network: "base"`, `maxAmountRequired: "10000"`, USDC asset `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`, `payTo: "0xf1e305e23ede4fcd02f053f2265addf43ca18c21"`, `resource: "https://krdata-api.krdata.workers.dev/v1/x402/area-summary"`, `mimeType: "application/json"`) plus a `PAYMENT-REQUIRED` header (base64 x402 v2 PaymentRequired: `network: "eip155:8453"`, `amount: "10000"`). To pay, resend with a base64 PaymentPayload in `X-PAYMENT` (x402 v1) or `PAYMENT-SIGNATURE` (x402 v2); after facilitator verification and on-chain settlement the response is `200 OK` with the summary JSON and an `X-PAYMENT-RESPONSE` / `PAYMENT-RESPONSE` header (base64 SettlementResponse). A failed verification or settlement returns HTTP 402. Out-of-coverage points return `404 OUT_OF_COVERAGE` before settlement (not charged). Facilitator: `https://facilitator.payai.network` (keyless).
+Endpoints: `GET /v1/compare` (free 2-site comparison — no API key, no payment; 2 sites per call, 30 requests/minute and 50 calls/day per IP; over the daily limit HTTP 429 `RATE_LIMITED` with upgrade guidance "full 427-dong dataset: $29 bundle"), `GET /v1/x402/area-summary` (summary via x402, $0.01 USDC on Base per call), `GET /v1/x402/compare` (scaffolded 3–10 site batch comparison, $0.02/call planned — NOT enabled yet: answers 501 `NOT_ENABLED` and takes no payment until x402 end-to-end settlement verification), `GET /.well-known/x402.json` (x402 discovery metadata; also `/.well-known/x402` and `/x402`), `GET /openapi.json` (OpenAPI 3.1.0 discovery spec — the paid route with `x-payment-info` plus the free `/v1/compare` route; the document x402scan reads), `GET /health` (liveness), `GET /` (self-describing index). The x402 endpoint is live: an unpaid request returns HTTP 402 with x402 PaymentRequirements — v1 JSON body (`x402Version: 1`, `accepts[0]`: `scheme: "exact"`, `network: "base"`, `maxAmountRequired: "10000"`, USDC asset `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`, `payTo: "0xf1e305e23ede4fcd02f053f2265addf43ca18c21"`, `resource: "https://krdata-api.krdata.workers.dev/v1/x402/area-summary"`, `mimeType: "application/json"`) plus a `PAYMENT-REQUIRED` header (base64 x402 v2 PaymentRequired: `network: "eip155:8453"`, `amount: "10000"`). To pay, resend with a base64 PaymentPayload in `X-PAYMENT` (x402 v1) or `PAYMENT-SIGNATURE` (x402 v2); after facilitator verification and on-chain settlement the response is `200 OK` with the summary JSON and an `X-PAYMENT-RESPONSE` / `PAYMENT-RESPONSE` header (base64 SettlementResponse). A failed verification or settlement returns HTTP 402. Out-of-coverage points return `404 OUT_OF_COVERAGE` before settlement (not charged). Facilitator: `https://facilitator.payai.network` (keyless).
+
+### Free two-site comparison (live)
+
+```bash
+curl "https://krdata-api.krdata.workers.dev/v1/compare?lat1=37.5445&lng1=127.0557&lat2=37.5563&lng2=126.922&radius=500"
+```
+
+| Item | Value |
+|---|---|
+| Price | Free — no API key, no payment |
+| Scope | 2 sites per call (`lat1`/`lng1` = A, `lat2`/`lng2` = B), shared `radius` default 500 m (100–2000) |
+| Rate limit (per IP) | 30 requests/minute **and** 50 calls/day (Asia/Seoul calendar day) |
+| Over the daily limit | HTTP 429 `RATE_LIMITED` with upgrade guidance: **full 427-dong dataset: $29 bundle** (Polar) or the paid single-site endpoint |
+| Response | `query`, `candidates[]` (A/B: `area`, `stores` with `top_category`, `food_beverage_ratio`, top-5 `by_category`; `residents`; `property_12m_district`; `living_population` unverified), `comparison[]` (`comparable`, `unit`, `reason_en` or `diff_percentage_points` + `diff_pp` alias), `data_as_of`, `sources`, `scoring: "none (no composite site score)"`, `wording` |
+| Same administrative dong | `same_dong: true`; dong residents shown once in `common_background` (`comparable: false`) |
+| Cache | `Cache-Control: no-store` (every call is counted and rate-limited) |
+| 3–10 sites | Paid `GET /v1/x402/compare` (3–10 sites, $0.02 USDC per call via x402) — planned, **not enabled yet**: 501 `NOT_ENABLED`, no payment requested or accepted |
+
+Example figures (Seongsu 37.5445,127.0557 vs Hongdae 37.5563,126.922, 500 m): stores 3,186 vs 5,121; Food & Beverage share 19.6% vs 25.6% (+6.0 pp); residents 9,232 vs 23,236; residents aged 20–39 32.6% vs 45.0% (+12.3 pp); no composite score.
 
 What one response contains (`200 OK`):
 
@@ -65,7 +85,7 @@ What one response contains (`200 OK`):
 - `real_estate_12m` — district-level apartment and commercial trade count and median price (만원)
 - `metadata` — `api_version`, `data_reference_dates`, `sources[]`, `notes[]`
 
-Errors return `{"error": {"code", "message", "details"?}}`: `400 MISSING_PARAMETER` / `INVALID_PARAMETER`, `402 PAYMENT_REQUIRED` (x402 endpoint only — unpaid or invalid payment, body is the x402 PaymentRequirements JSON — or verification/settlement failed), `404 OUT_OF_COVERAGE` (point is not within 500 m of a covered store, e.g. outside Seoul), `404 NOT_FOUND`, `405 METHOD_NOT_ALLOWED`, `500 INTERNAL_ERROR`.
+Errors return `{"error": {"code", "message", "details"?}}`: `400 MISSING_PARAMETER` / `INVALID_PARAMETER`, `402 PAYMENT_REQUIRED` (x402 endpoint only — unpaid or invalid payment, body is the x402 PaymentRequirements JSON — or verification/settlement failed), `404 OUT_OF_COVERAGE` (point is not within 500 m of a covered store, e.g. outside Seoul), `404 NOT_FOUND`, `405 METHOD_NOT_ALLOWED`, `429 RATE_LIMITED` (free `/v1/compare` only — over 30 requests/minute or 50 calls/day per IP; the daily-limit body carries upgrade guidance: full 427-dong dataset: $29 bundle), `501 NOT_ENABLED` (`/v1/x402/compare` scaffold, no payment accepted), `500 INTERNAL_ERROR`.
 
 ### Paid x402 endpoint (live)
 
@@ -200,6 +220,7 @@ On 2026-12-19 (UTC), the Moltbook AI agent **gile_acorn** published "What a firs
 
 - **무료 샘플(이 저장소):** 강남구 22개 행정동 — `samples/`의 CSV·Parquet (전체와 같은 75개 열)
 - **전체 데이터(유료 — $29 일회성):** 서울 25개 구 427개 행정동(점포 552,422개, 기준일 2026-09-30) — CSV·Parquet. Polar에서 바로 구매 및 다운로드: https://buy.polar.sh/polar_cl_dM96fr1q47tc2mpbCijip29nuEHjT9CI08WeC41U4aZ (문의: **zenithse1211@gmail.com**)
+- **무료 2곳 비교 API(라이브):** `GET https://krdata-api.krdata.workers.dev/v1/compare?lat1={위도1}&lng1={경도1}&lat2={위도2}&lng2={경도2}&radius={반경}` — 호출당 2곳, IP당 분당 30회·하루 50회 무료(초과 시 HTTP 429 + "full 427-dong dataset: $29 bundle" 안내). 같은 행정동이면 거주인구는 `common_background` 한 번만(`comparable:false`). 3곳 이상 배치 비교(`GET /v1/x402/compare`, 호출당 $0.02 예정)는 아직 비활성(501, 결제 수령 없음).
 - **x402 유료 API(라이브):** `GET https://krdata-api.krdata.workers.dev/v1/x402/area-summary?lat={위도}&lng={경도}&radius={반경}` — 호출당 **$0.01 USDC on Base**. 미결제 시 HTTP 402와 결제 요구사항(PaymentRequirements: `network: "base"`/`eip155:8453`, `maxAmountRequired`/`amount: "10000"`, `payTo: 0xf1e305e23ede4fcd02f053f2265addf43ca18c21`) 반환, `X-PAYMENT`(v1)/`PAYMENT-SIGNATURE`(v2) 헤더로 결제. 발견 메타데이터: `https://krdata-api.krdata.workers.dev/.well-known/x402.json`
 - **OpenAPI 발견 문서:** `https://krdata-api.krdata.workers.dev/openapi.json` (OpenAPI 3.1.0 — 유료 경로 `GET /v1/x402/area-summary`와 `x-payment-info` $0.01 포함, x402scan이 읽는 문서) · **x402scan 등재:** https://www.x402scan.com/server/40a08096-6024-4d5f-b5e7-aeacdc4b419f
 - **Hugging Face 샘플:** https://huggingface.co/datasets/zenithse/korea-commercial-district-sample
