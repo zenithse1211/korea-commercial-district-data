@@ -37,10 +37,10 @@ GET {API_BASE}/v1/x402/area-summary?lat={lat}&lng={lng}&radius={radius}
 
 - `API_BASE`: `https://krdata-api.krdata.workers.dev` (production host, Cloudflare Workers + D1). Website: `https://krdata-commercial-area.pages.dev`.
 - The endpoint is paid: **$0.01 USDC on Base per call**, pay-per-call via x402.
-- An unpaid request returns **HTTP 402** with the x402 PaymentRequirements: JSON body (v1) `accepts[0]` = `{scheme: "exact", network: "base",
-  maxAmountRequired: "10000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-  payTo: "0xf1e305e23ede4fcd02f053f2265addf43ca18c21", ...}`, plus a `PAYMENT-REQUIRED` header
-  (base64 x402 v2: `network: "eip155:8453"`, `amount: "10000"`).
+- An unpaid request returns **HTTP 402** with an x402 v2 `PaymentRequired` object in both the JSON body and the
+  base64 `PAYMENT-REQUIRED` header — `x402Version: 2`, `accepts[0]` = `{scheme: "exact", network: "eip155:8453",
+  amount: "10000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  payTo: "0xf1e305e23ede4fcd02f053f2265addf43ca18c21", ...}` (plus `outputSchema` and `extensions.bazaar`).
   **On HTTP 402: stop, tell the user the price ($0.01 USDC on Base) and ask before paying.
   Never pay automatically.** To pay, resend with the base64 PaymentPayload in `X-PAYMENT`
   (x402 v1) or `PAYMENT-SIGNATURE` (x402 v2); a settled call returns `200 OK` with the
