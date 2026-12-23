@@ -1,5 +1,9 @@
 # Korea Commercial District Data (서울 상권 행정동 데이터)
 
+> Start with the free two-site comparison or Gangnam CSV sample. Need repeatable comparisons across Seoul? Get all 427 dongs in CSV and Parquet for US$29 once. If you need a one-page English memo for two named Seoul sites instead, see the US$49 example and request your own.
+>
+> [Two-site comparison example](https://krdata-commercial-area.pages.dev/samples/sample-memo-seongsu-hongdae.html) · [Gangnam CSV sample](https://krdata-commercial-area.pages.dev/samples/adong-commercial-profile-sample.csv) · [Full 427-dong dataset — US$29](https://buy.polar.sh/polar_cl_dM96fr1q47tc2mpbCijip29nuEHjT9CI08WeC41U4aZ)
+
 > **Skip 5 messy Korean gov APIs.** Get clean English JSON & CSV/Parquet of Seoul's 552,422 stores, 427 administrative dongs, demographics, and 12-month real-estate metrics — zero Korean required.
 
 **Seoul commercial area API** and **Korea retail POI JSON** for AI agents and analysts: store counts by industry, administrative-dong population and age structure, and 12-month real-estate trade metrics. **Seoul market entry data** built from **Korean government data (English)** — packaged as a live JSON API (x402 pay-per-call), a downloadable dataset (free Gangnam-gu sample here, full 427-dong edition), and an agent skill.
