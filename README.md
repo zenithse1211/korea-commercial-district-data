@@ -25,6 +25,7 @@
 - **Hugging Face (free Gangnam-gu sample, 22 dongs × 75 columns, CSV + Parquet):** https://huggingface.co/datasets/zenithse/korea-commercial-district-sample
 - **ClawHub agent skill:** https://clawhub.ai/zenithse1211/skills/korea-commercial-district
 - **Apify Actor:** https://apify.com/krdatahub/seoul-commercial-district-api
+- **API.market listing:** https://api.market/store/kr-data-hub/seoul-commercial-area
 - **x402scan listing:** https://www.x402scan.com/server/40a08096-6024-4d5f-b5e7-aeacdc4b419f
 - **Full dataset ($29 one-time, Polar):** https://buy.polar.sh/polar_cl_dM96fr1q47tc2mpbCijip29nuEHjT9CI08WeC41U4aZ
 
